@@ -36,13 +36,13 @@ async function lookup(rawRegNo, clientDate) {
   return { status: 404, body: { error: 'No allocation found. Check the number or contact the exam office.' } };
 }
 
-async function importCsv(buffer, mode) {
+async function importCsv(buffer) {
   const { rows, errors } = parseAllocationCsv(buffer);
   if (!rows.length) return { status: 400, body: { error: 'No valid rows found.', errors: errors.slice(0, 50) } };
-  await repo.saveAll(rows, { replace: mode !== 'append' });
+  await repo.saveAll(rows);
   return {
     status: 200,
-    body: { imported: rows.length, skipped: errors.length, errors: errors.slice(0, 50), mode: mode === 'append' ? 'append' : 'replace' }
+    body: { imported: rows.length, skipped: errors.length, errors: errors.slice(0, 50), mode: 'append' }
   };
 }
 
@@ -158,7 +158,6 @@ module.exports = {
   lookup,
   importCsv,
   stats: repo.stats,
-  clearAll: repo.clear,
   saveManualRecord,
   updateManualRecord,
   saveManualRecords,

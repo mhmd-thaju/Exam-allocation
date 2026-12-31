@@ -57,7 +57,7 @@
             </button>
             <button class="tab-btn" data-tab="tabUpload" role="tab">
               <span class="tab-icon">📁</span>
-              <span>CSV Upload & Tools</span>
+              <span>CSV Upload</span>
             </button>
           </div>
         </nav>
@@ -274,11 +274,11 @@
           </div>
         </div>
 
-        <!-- Tab 3: Bulk CSV Upload & Clear Data -->
+        <!-- Tab 3: CSV Upload -->
         <div id="tabUpload" class="tab-content hidden no-print">
           <div class="card upload-card">
             <h3>Upload Allocation CSV File</h3>
-            <p class="sub">Batch import seating allocations using standard spreadsheet CSV export.</p>
+            <p class="sub">Add or update seating allocations from a standard spreadsheet CSV. Existing allocations not in the file are kept.</p>
             <p class="format-hint">
               Required headers: <code>register_no</code>, <code>room</code>.<br>
               Optional headers: <code>name</code>, <code>seat_no</code>, <code>exam_name</code>, <code>exam_date</code>, <code>session</code>.
@@ -287,19 +287,14 @@
               <a href="/sample/allocations.csv" download class="sample-link">📥 Download Sample CSV Template</a>
             </div>
 
-            <div class="upload-dropzone">
-              <input id="file" type="file" accept=".csv,text/csv">
+            <div class="sample-link-wrap">
+              <a href="/api/admin/export" class="btn btn-secondary btn-sm" download="allocations.csv">
+                📥 Export Current Allocations CSV
+              </a>
             </div>
 
-            <div class="mode-selector">
-              <label class="radio-label">
-                <input type="radio" name="mode" value="replace" checked>
-                <span><strong>Replace All:</strong> Clear existing and insert uploaded data</span>
-              </label>
-              <label class="radio-label">
-                <input type="radio" name="mode" value="append">
-                <span><strong>Append:</strong> Add or update matching records only</span>
-              </label>
+            <div class="upload-dropzone">
+              <input id="file" type="file" accept=".csv,text/csv">
             </div>
 
             <button id="uploadBtn" class="btn btn-primary btn-block-mobile">
@@ -307,14 +302,6 @@
             </button>
             <div id="uploadMsg" class="msg hidden" role="alert"></div>
             <ul id="uploadErrors" class="errors"></ul>
-          </div>
-
-          <div class="card danger-card">
-            <h3>Reset Database</h3>
-            <p class="sub">Permanently delete all seating arrangements from the system.</p>
-            <button id="clearBtn" class="btn btn-danger btn-block-mobile">
-              <span>🗑️ Delete All Allocations</span>
-            </button>
           </div>
         </div>
       </section>
@@ -379,6 +366,6 @@
       </footer>
     </main>
   </div>
-  <script src="/js/admin.js?v=20261115-1"></script>
+  <script src="/js/admin.js?v=20261231-append-only"></script>
 </body>
 </html>

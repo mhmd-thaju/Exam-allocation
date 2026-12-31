@@ -500,11 +500,8 @@ $('triggerPrintBtn').addEventListener('click', () => {
 async function upload() {
   const file = $('file').files[0];
   if (!file) return showMsg($('uploadMsg'), 'Select a CSV file first.', 'error');
-  const mode = document.querySelector('input[name=mode]:checked').value;
-  if (mode === 'replace' && !confirm('This replaces ALL existing allocations. Continue?')) return;
 
   const form = new FormData();
-  form.append('mode', mode);
   form.append('file', file);
 
   $('uploadBtn').disabled = true;
@@ -517,19 +514,12 @@ async function upload() {
   loadAll();
 }
 
-async function clearAll() {
-  if (!confirm('Are you sure you want to delete EVERY allocation? This cannot be undone.')) return;
-  await api('/allocations', { method: 'DELETE' });
-  loadAll();
-}
-
 async function logout() {
   await api('/logout', { method: 'POST' });
   window.location.replace('/admin-login.html');
 }
 
 $('uploadBtn').addEventListener('click', upload);
-$('clearBtn').addEventListener('click', clearAll);
 $('logoutBtn').addEventListener('click', logout);
 
 // Initial check

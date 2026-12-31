@@ -61,15 +61,10 @@ async function updateRecord(original, record) {
   });
 }
 
-async function saveAll(rows, { replace }) {
+async function saveAll(rows) {
   const statements = [];
-  if (replace) statements.push({ sql: 'DELETE FROM allocations' });
   for (const row of rows) statements.push({ sql: upsertSql, args: row });
   await db.batch(statements);
-}
-
-async function clear() {
-  return db.execute({ sql: 'DELETE FROM allocations' });
 }
 
 async function stats() {
@@ -143,7 +138,6 @@ module.exports = {
   deleteRecord,
   updateRecord,
   saveAll,
-  clear,
   stats,
   listAllocations,
   getAll,

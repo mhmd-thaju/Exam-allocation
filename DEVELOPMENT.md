@@ -39,8 +39,7 @@ The exam controller uploads the allocation data. Must handle 100+ student lookup
 | GET | `/api/admin/export` | Yes | Export all allocations as CSV |
 | GET | `/api/admin/rooms` | Yes | Distinct classes/rooms, dates, and sessions |
 | GET | `/api/admin/seating` | Yes | Class / room-wise seating arrangement for printing |
-| POST | `/api/admin/upload` | Yes | CSV upload (`mode=replace|append`) |
-| DELETE | `/api/admin/allocations` | Yes | Delete all |
+| POST | `/api/admin/upload` | Yes | CSV upload; appends rows and updates matching records |
 
 ## CSV format
 `register_no,name,room,seat_no,exam_name,exam_date,session` — only `register_no` and `room` are required.
@@ -53,7 +52,7 @@ One student can have several rows (different date/session).
 - [x] SQLite storage with WAL
 - [x] Student lookup API + page
 - [x] Admin login (password, signed cookie)
-- [x] CSV upload (replace / append) with row-level error report
+- [x] Append-only CSV upload with row-level error report
 - [x] Rate limiting, helmet, compression
 - [ ] Change `ADMIN_PASSWORD` and `SESSION_SECRET` in `.env`
 - [ ] Load test with real-sized data (see below)

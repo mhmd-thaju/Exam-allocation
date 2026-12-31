@@ -129,17 +129,12 @@ router.post('/upload', auditAdminAction(
 ), upload.single('file'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'Attach a CSV file.' });
   try {
-    const { status, body } = await service.importCsv(req.file.buffer, req.body.mode);
+    const { status, body } = await service.importCsv(req.file.buffer);
     res.status(status).json(body);
   } catch (e) {
     res.status(400).json({ error: 'Could not read the CSV file: ' + e.message });
   }
 });
-
-router.delete('/allocations', auditAdminAction('allocations.clear', () => 'allocations'), asyncRoute(async (req, res) => {
-  await service.clearAll();
-  res.json({ ok: true });
-}));
 
 router.get('/audit', auditAdminAction('audit.log.read'), asyncRoute(async (req, res) => {
   const requestedLimit = Number(req.query.limit);
